@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTech Student Portal</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f4f6f9;
+}
+
+/* COLLEGE HEADER */
+
+.college-header{
+position:absolute;
+top:20px;
+left:20px;
+color:white;
+font-size:28px;
+font-weight:bold;
+text-shadow:2px 2px 4px rgba(0,0,0,0.7);
+z-index:10;
+}
+
+/* LOGIN PAGE */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:flex-end; /* push login box toward right edge */
+align-items:center;
+padding-right:80px; /* space from right border */
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+url("college.jpeg") no-repeat center center; /* center of picture stays visible */
+background-size:cover;
+}
+
+/* LOGIN BOX */
+
+.login-box{
+background:rgba(255,255,255,0.95);
+padding:35px;
+border-radius:10px;
+width:340px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+.login-box h2{
+margin-bottom:20px;
+color:#0a1931;
+}
+
+/* INPUT BOXES */
+
+.input-box{
+margin-bottom:15px;
+}
+
+.input-box input{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+/* OPTIONS */
+
+.options{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+margin-bottom:15px;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+background:#0a1931;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#185adb;
+}
+
+/* SIGN UP BUTTON */
+
+.signup-btn{
+width:100%;
+padding:12px;
+background:transparent;
+color:#0a1931;
+border:2px solid #0a1931;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+margin-top:10px;
+}
+
+.signup-btn:hover{
+background:#0a1931;
+color:white;
+}
+
+/* PORTAL */
+
+#portal{
+display:none;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:#0a1931;
+height:100vh;
+position:fixed;
+color:white;
+}
+
+.sidebar h2{
+text-align:center;
+padding:20px;
+border-bottom:1px solid #1f4068;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar ul li{
+padding:15px 20px;
+cursor:pointer;
+border-bottom:1px solid #1f4068;
+}
+
+.sidebar ul li:hover{
+background:#185adb;
+}
+
+/* MAIN AREA */
+
+.main{
+margin-left:240px;
+padding:25px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.card{
+background: linear-gradient(135deg, #ffffff 0%, #e9f1ff 100%);
+padding:20px;
+border-radius:16px;
+box-shadow:0 10px 24px rgba(15,33,88,0.17);
+border:1px solid rgba(255,255,255,0.5);
+position:relative;
+overflow:hidden;
+}
+
+.card:before{
+content:'';
+position:absolute;
+right:-20px;
+top:-20px;
+width:80px;
+height:80px;
+background:rgba(255,255,255,0.4);
+border-radius:50%;
+}
+
+.card h3{
+margin:0;
+color:#172a4b;
+font-size:16px;
+letter-spacing:0.4px;
+}
+
+.card p{
+font-size:2rem;
+margin:10px 0 0;
+font-weight:800;
+color:#0a1e4f;
+}
+
+.card.attendance{background: linear-gradient(135deg, #2f7ad9 0%, #86b8ff 100%); color:#fff;}
+.card.cgpa{background: linear-gradient(135deg, #17a589 0%, #73e4c5 100%); color:#fff;}
+.card.fees{background: linear-gradient(135deg, #f39c12 0%, #ffc759 100%); color:#fff;}
+.card.semester{background: linear-gradient(135deg, #a64ac9 0%, #d99bfe 100%); color:#fff;}
+
+.card.attendance h3, .card.cgpa h3, .card.fees h3, .card.semester h3{color:#fff;}
+.card.attendance p, .card.cgpa p, .card.fees p, .card.semester p{color:#fff;}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#0a1931;
+color:white;
+}
+
+/* PROFILE STYLING */
+
+.profile-section{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+.profile-header{
+text-align:center;
+margin-bottom:25px;
+padding-bottom:15px;
+border-bottom:2px solid #0a1931;
+}
+
+.profile-info{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.info-group{
+background:#f8f9fa;
+padding:15px;
+border-radius:8px;
+border-left:4px solid #0a1931;
+}
+
+.info-group h3{
+margin:0 0 10px 0;
+color:#0a1931;
+font-size:16px;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.info-group p{
+margin:5px 0;
+font-size:14px;
+color:#333;
+}
+
+.academic-info{
+background:#e8f4f8;
+border-left-color:#185adb;
+}
+
+.personal-info{
+background:#f0f8e8;
+border-left-color:#27ae60;
+}
+
+.contact-info{
+background:#fff8e8;
+border-left-color:#f39c12;
+}
+
+.family-info{
+background:#f8e8ff;
+border-left-color:#9b59b6;
+}
+
+/* ATTENDANCE BAR */
+
+.bar{
+background:#ddd;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar div{
+height:20px;
+background:#27ae60;
+width:89%;
+text-align:center;
+color:white;
+}
+
+#attendance, #academics, #fees {
+background: linear-gradient(135deg, #f7fbff 0%, #e5f0ff 100%);
+padding:18px;
+border-radius:14px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+border:1px solid rgba(20,60,140,0.12);
+}
+
+.semester-grid {
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+gap:12px;
+margin-top:14px;
+}
+
+.sem-card {
+background: linear-gradient(135deg, #ffffff 0%, #d9e7ff 100%);
+padding:14px;
+border-radius:12px;
+border:1px solid rgba(17, 85, 204, 0.2);
+box-shadow:0 8px 18px rgba(17, 76, 138, 0.12);
+}
+
+.sem-title {
+font-size:14px;
+font-weight:700;
+color:#0a2665;
+letter-spacing:0.4px;
+}
+
+.sem-value {
+font-size:1.6rem;
+font-weight:800;
+color:#1f3d88;
+margin-top:8px;
+}
+
+#attendance h2, #academics h2, #fees h2 {
+background:linear-gradient(90deg, #1f6adb, #5cc6ff);
+color:#fff;
+display:inline-block;
+padding:8px 14px;
+border-radius:8px;
+margin-bottom:14px;
+letter-spacing:0.3px;
+}
+
+#academics table, #fees table {
+background:rgba(255,255,255,0.95);
+border-radius:10px;
+}
+#attendance table {
+background:rgba(255,255,255,0.9);
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+<div class="college-header">
+Pragati Engineering College🎓
+</div>
+
+<div class="login-box">
+
+<h2 id="form-title">STUDENT PORTAL</h2>
+
+<!-- LOGIN FORM -->
+<div id="login-form">
+<div class="input-box">
+<input type="text" id="username" placeholder="Registration ID">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="options">
+<label><input type="checkbox" onclick="showPwd()"> Show</label>
+<label><input type="checkbox" id="remember"> Remember</label>
+</div>
+
+<button onclick="login()">Login</button>
+
+<button class="signup-btn" onclick="showSignup()">Sign Up</button>
+
+<p id="error" style="color:red"></p>
+</div>
+
+<!-- SIGN UP FORM -->
+<div id="signup-form" style="display:none">
+<div class="input-box">
+<input type="text" id="signup-name" placeholder="Full Name">
+</div>
+
+<div class="input-box">
+<input type="text" id="signup-regid" placeholder="Registration ID">
+</div>
+
+<div class="input-box">
+<input type="password" id="signup-password" placeholder="Password">
+</div>
+
+<div class="input-box">
+<input type="password" id="signup-confirm" placeholder="Confirm Password">
+</div>
+
+<button onclick="register()">Register</button>
+
+<button class="signup-btn" onclick="showLogin()">Back to Login</button>
+
+<p id="signup-error" style="color:red"></p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PORTAL -->
+
+<div id="portal">
+
+<div class="sidebar">
+
+<h2>STUDENT</h2>
+
+<ul>
+<li onclick="show('dashboard')">Dashboard</li>
+<li onclick="show('attendance')">Attendance</li>
+<li onclick="show('academics')">Academics</li>
+<li onclick="show('fees')">Fee Payment</li>
+<li onclick="show('profile')">Profile</li>
+<li onclick="logout()">Logout</li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<h2 id="welcome">Welcome Back 👋</h2>
+
+<div class="cards">
+
+<div class="card attendance">
+<h3>Attendance</h3>
+<p>89%</p>
+</div>
+
+<div class="card cgpa">
+<h3>Current CGPA</h3>
+<p>8.4</p>
+</div>
+
+<div class="card fees">
+<h3>Pending Fees</h3>
+<p>Bus Fee</p>
+</div>
+
+<div class="card semester">
+<h3>Semester</h3>
+<p>4th Semester</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- ATTENDANCE -->
+
+<div id="attendance" style="display:none">
+
+<h2>Attendance</h2>
+
+<p>Overall Attendance</p>
+
+<div class="bar">
+<div>89%</div>
+</div>
+
+<table>
+
+<tr>
+<th>Month</th>
+<th>Attendance</th>
+</tr>
+
+<tr><td>November</td><td>92%</td></tr>
+<tr><td>December</td><td>88%</td></tr>
+<tr><td>January</td><td>90%</td></tr>
+<tr><td>February</td><td>85%</td></tr>
+
+</table>
+
+</div>
+
+<!-- ACADEMICS -->
+
+<div id="academics" style="display:none">
+
+<h2>Academic Performance</h2>
+
+<div class="semester-grid">
+<div class="sem-card">
+<div class="sem-title">Sem 1</div>
+<div class="sem-value" id="sem1-value">8.1</div>
+</div>
+<div class="sem-card">
+<div class="sem-title">Sem 2</div>
+<div class="sem-value" id="sem2-value">8.3</div>
+</div>
+<div class="sem-card">
+<div class="sem-title">Sem 3</div>
+<div class="sem-value" id="sem3-value">8.5</div>
+</div>
+<div class="sem-card">
+<div class="sem-title">Sem 4</div>
+<div class="sem-value" id="sem4-value">8.7</div>
+</div>
+</div>
+
+<h3 style="margin-top:15px; color:#0a1931;">CGPA : <span id="cgpa-value">8.4</span></h3>
+
+</div>
+
+<!-- FEES -->
+
+<div id="fees" style="display:none">
+
+<h2>Fee Details</h2>
+
+<table>
+
+<tr>
+<th>Fee Type</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Academic Fee</td>
+<td style="color:green">Paid</td>
+</tr>
+
+<tr>
+<td>Bus Fee</td>
+<td style="color:red">Pending</td>
+</tr>
+
+</table>
+
+<button onclick="payFees()" style="margin-top:15px">Pay Now</button>
+
+</div>
+
+<!-- PROFILE -->
+
+<div id="profile" class="profile" style="display:none">
+
+<div class="profile-section">
+<div class="profile-header">
+<h2>Student Profile</h2>
+</div>
+
+<div class="profile-info" id="profile-view">
+<div class="info-group personal-info">
+<h3>Personal Information</h3>
+<p><b>Name:</b> <span id="profile-name"></span></p>
+<p><b>Registration ID:</b> <span id="profile-regid"></span></p>
+<p><b>Date of Birth:</b> <span id="profile-dob"></span></p>
+<p><b>Blood Group:</b> <span id="profile-bloodgroup"></span></p>
+<p><b>Address:</b> <span id="profile-address"></span></p>
+<p><b>Hobbies:</b> <span id="profile-hobbies"></span></p>
+</div>
+
+<div class="info-group academic-info">
+<h3>Academic Information</h3>
+<p><b>Branch:</b> <span id="profile-branch"></span></p>
+<p><b>Year:</b> <span id="profile-year"></span></p>
+<p><b>Attendance:</b> <span id="profile-attendance"></span></p>
+<p><b>CGPA:</b> <span id="profile-cgpa"></span></p>
+</div>
+
+<div class="info-group contact-info">
+<h3>Contact Information</h3>
+<p><b>Email:</b> <span id="profile-email"></span></p>
+<p><b>Phone:</b> <span id="profile-phone"></span></p>
+<p><b>Emergency Contact:</b> <span id="profile-emergency"></span></p>
+</div>
+
+<div class="info-group family-info">
+<h3>Family Information</h3>
+<p><b>Father's Name:</b> <span id="profile-father"></span></p>
+<p><b>Mother's Name:</b> <span id="profile-mother"></span></p>
+</div>
+</div>
+
+<div class="profile-info" id="profile-edit" style="display:none">
+<div class="info-group personal-info">
+<h3>Personal Information</h3>
+<p><b>Name:</b> <input type="text" id="edit-name" style="width:200px; padding:4px;"></p>
+<p><b>Registration ID:</b> <span id="edit-regid"></span> <i>(Cannot be changed)</i></p>
+<p><b>Date of Birth:</b> <input type="date" id="edit-dob" style="width:200px; padding:4px;"></p>
+<p><b>Blood Group:</b>
+<select id="edit-bloodgroup" style="width:200px; padding:4px;">
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+</select></p>
+<p><b>Address:</b> <textarea id="edit-address" rows="2" style="width:200px; padding:4px;"></textarea></p>
+<p><b>Hobbies:</b> <input type="text" id="edit-hobbies" style="width:200px; padding:4px;" placeholder="e.g., Cricket, Coding"></p>
+</div>
+
+<div class="info-group contact-info">
+<h3>Contact Information</h3>
+<p><b>Email:</b> <input type="email" id="edit-email" style="width:200px; padding:4px;"></p>
+<p><b>Phone:</b> <input type="tel" id="edit-phone" style="width:200px; padding:4px;" placeholder="+91 9876543210"></p>
+<p><b>Emergency Contact:</b> <input type="tel" id="edit-emergency" style="width:200px; padding:4px;" placeholder="+91 9876543210"></p>
+</div>
+
+<div class="info-group family-info">
+<h3>Family Information</h3>
+<p><b>Father's Name:</b> <input type="text" id="edit-father" style="width:200px; padding:4px;"></p>
+<p><b>Mother's Name:</b> <input type="text" id="edit-mother" style="width:200px; padding:4px;"></p>
+</div>
+</div>
+
+<div style="display:flex; align-items:center; gap:15px; margin-top:12px;">
+<div style="flex:1;">
+<label for="profile-photo" style="display:block; margin-bottom:5px; font-weight:700;">Upload Profile Photo</label>
+<input id="profile-photo" type="file" accept="image/*" style="width:100%; padding:8px;" onchange="uploadProfilePhoto(event)">
+</div>
+<div style="width:120px; text-align:center;">
+<img id="profile-photo-preview" src="https://via.placeholder.com/120?text=Photo" alt="Profile" style="width:120px; height:120px; border-radius:10px; object-fit:cover; border:2px solid #0a1931;">
+</div>
+</div>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+<button id="edit-btn" onclick="enableEditMode()" style="padding:10px 20px; background:#0a1931; color:white; border:none; border-radius:5px; cursor:pointer;">Edit Profile</button>
+<div id="edit-buttons" style="display:none;">
+<button onclick="saveProfile()" style="padding:10px 20px; background:#27ae60; color:white; border:none; border-radius:5px; cursor:pointer; margin-right:10px;">Save Changes</button>
+<button onclick="cancelEdit()" style="padding:10px 20px; background:#e74c3c; color:white; border:none; border-radius:5px; cursor:pointer;">Cancel</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* STUDENT LOGIN DATA */
+
+const students={
+"24A31A05KR":{pwd:"05KR",name:"Vinay Kumar", branch:"Computer Science", year:"BTech 2nd Year", email:"vinay.kumar@pragati.edu", phone:"+91 9876543210", emergencyContact:"+91 9876543214", dob:"15-06-2004", address:"Hyderabad, Telangana", bloodGroup:"O+", fatherName:"Rajesh Kumar", motherName:"Sunita Kumar", hobbies:"Cricket, Coding", attendance:85, cgpa:8.2, fees:{academic:"Paid", bus:"Pending"}, academics:{sem1:7.8, sem2:8.1, sem3:8.3, sem4:8.5}},
+"24A31A05KS":{pwd:"05KS",name:"Abhishek Sharma", branch:"Information Technology", year:"BTech 2nd Year", email:"abhishek.sharma@pragati.edu", phone:"+91 9876543211", emergencyContact:"+91 9876543215", dob:"22-03-2004", address:"Warangal, Telangana", bloodGroup:"A+", fatherName:"Vikram Sharma", motherName:"Priya Sharma", hobbies:"Football, Gaming", attendance:92, cgpa:8.7, fees:{academic:"Paid", bus:"Paid"}, academics:{sem1:8.2, sem2:8.5, sem3:8.8, sem4:8.9}},
+"24A31A05KT":{pwd:"05KT",name:"Jagan", branch:"Computer Science", year:"BTech 2nd Year", email:"jagan@pragati.edu", phone:"+91 9876543212", emergencyContact:"+91 9876543216", dob:"08-11-2004", address:"Sarpavaram, Kakinada", bloodGroup:"B+", fatherName:"Suresh Reddy", motherName:"Lakshmi Reddy", hobbies:"Basketball, Music", attendance:78, cgpa:7.9, fees:{academic:"Pending", bus:"Pending"}, academics:{sem1:7.5, sem2:7.8, sem3:8.0, sem4:8.1}},
+"24A31A05KU":{pwd:"05KU",name:"Axar Patel", branch:"Mechanical Engineering", year:"BTech 2nd Year", email:"axar.patel@pragati.edu", phone:"+91 9876543213", emergencyContact:"+91 9876543217", dob:"30-01-2004", address:"Nizamabad, Telangana", bloodGroup:"AB+", fatherName:"Mahesh Patel", motherName:"Kavita Patel", hobbies:"Tennis, Reading", attendance:95, cgpa:9.1, fees:{academic:"Paid", bus:"Paid"}, academics:{sem1:8.9, sem2:9.0, sem3:9.2, sem4:9.3}}
+};
+
+// Load persisted students from localStorage and merge
+let savedStudentData = JSON.parse(localStorage.getItem("studentData")) || {};
+Object.assign(students, savedStudentData);
+
+// Current logged in student
+let currentStudent = null;
+
+function saveStudentData(){
+ savedStudentData[currentStudent] = students[currentStudent];
+ localStorage.setItem("studentData", JSON.stringify(savedStudentData));
+}
+
+function saveAllStudents(){
+ localStorage.setItem("studentData", JSON.stringify(students));
+}
+
+/* LOGIN */
+
+function login(){
+
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+
+if(students[u] && students[u].pwd==p){
+
+currentStudent = u;
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("portal").style.display="block";
+
+let now = new Date();
+let hour = now.getHours();
+let timeGreeting = "Hello";
+if(hour >= 5 && hour < 12) timeGreeting = "Good morning";
+else if(hour >= 12 && hour < 17) timeGreeting = "Good afternoon";
+else if(hour >= 17 && hour < 21) timeGreeting = "Good evening";
+else timeGreeting = "Good night";
+
+document.getElementById("welcome").innerText = `${timeGreeting}, ${students[u].name} 👋`;
+
+updateDashboard();
+updateFees();  // ensure fee table reflects the logged-in student's data
+
+if(document.getElementById("remember").checked){
+localStorage.setItem("student",u);
+}
+
+}
+else{
+document.getElementById("error").innerText="Invalid Login";
+}
+
+}
+
+/* UPDATE DASHBOARD */
+
+function updateDashboard(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+
+// Update attendance card
+document.querySelector("#dashboard .card.attendance p").innerText = student.attendance + "%";
+
+// Update CGPA card
+document.querySelector("#dashboard .card.cgpa p").innerText = student.cgpa.toFixed(1);
+
+// Update pending fees
+let pendingFees = [];
+if(student.fees.academic === "Pending") pendingFees.push("Academic Fee");
+if(student.fees.bus === "Pending") pendingFees.push("Bus Fee");
+document.querySelector("#dashboard .card.fees p").innerText = pendingFees.length > 0 ? pendingFees.join(", ") : "None";
+
+document.querySelector("#dashboard .card.semester p").innerText = student.year.includes("1st") ? "1st Semester" : "4th Semester";
+}
+
+/* SHOW SIGN UP FORM */
+
+function showSignup(){
+document.getElementById("login-form").style.display="none";
+document.getElementById("signup-form").style.display="block";
+document.getElementById("form-title").innerText="SIGN UP";
+document.getElementById("error").innerText="";
+}
+
+/* SHOW LOGIN FORM */
+
+function showLogin(){
+document.getElementById("signup-form").style.display="none";
+document.getElementById("login-form").style.display="block";
+document.getElementById("form-title").innerText="STUDENT PORTAL";
+document.getElementById("signup-error").innerText="";
+}
+
+/* REGISTER */
+
+function register(){
+let name = document.getElementById("signup-name").value.trim();
+let regid = document.getElementById("signup-regid").value.trim();
+let pwd = document.getElementById("signup-password").value;
+let confirmPwd = document.getElementById("signup-confirm").value;
+
+if(!name || !regid || !pwd || !confirmPwd){
+document.getElementById("signup-error").innerText="All fields are required";
+return;
+}
+
+if(pwd !== confirmPwd){
+document.getElementById("signup-error").innerText="Passwords do not match";
+return;
+}
+
+if(students[regid]){
+document.getElementById("signup-error").innerText="Registration ID already exists";
+return;
+}
+
+// Add to students with default data
+let branches = ["Computer Science", "Information Technology", "Computer Science", "Mechanical Engineering", "Civil Engineering"];
+let bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+let cities = ["Hyderabad", "Warangal", "Kakinada", "Nizamabad", "Khammam", "Mahabubnagar"];
+let hobbiesList = ["Cricket", "Football", "Cricket", "Tennis", "Coding", "Gaming", "Music", "Reading", "Photography", "Dancing"];
+let fatherNames = ["Rajesh", "Vikram", "Suresh", "Mahesh", "Amit", "Ravi", "Arun", "Kiran"];
+let motherNames = ["Sunita", "Priya", "Lakshmi", "Kavita", "Anita", "Meera", "Poonam", "Rekha"];
+
+let randomBranch = branches[Math.floor(Math.random() * branches.length)];
+let randomBloodGroup = bloodGroups[Math.floor(Math.random() * bloodGroups.length)];
+let randomCity = cities[Math.floor(Math.random() * cities.length)];
+let randomHobby1 = hobbiesList[Math.floor(Math.random() * hobbiesList.length)];
+let randomHobby2 = hobbiesList[Math.floor(Math.random() * hobbiesList.length)];
+let randomFather = fatherNames[Math.floor(Math.random() * fatherNames.length)];
+let randomMother = motherNames[Math.floor(Math.random() * motherNames.length)];
+let emailName = name.toLowerCase().replace(/\s+/g, '.') + '@pragati.edu';
+let phone = '+91 ' + (9000000000 + Math.floor(Math.random() * 999999999)).toString();
+let emergencyPhone = '+91 ' + (9000000000 + Math.floor(Math.random() * 999999999)).toString();
+let randomDay = Math.floor(Math.random() * 28) + 1;
+let randomMonth = Math.floor(Math.random() * 12) + 1;
+let dob = (randomDay < 10 ? '0' : '') + randomDay + '-' + (randomMonth < 10 ? '0' : '') + randomMonth + '-2004';
+
+students[regid] = {
+pwd: pwd,
+name: name,
+branch: randomBranch,
+year: "BTech 1st Year", // New students start as 1st year
+email: emailName,
+phone: phone,
+emergencyContact: emergencyPhone,
+dob: dob,
+address: randomCity + ", Telangana",
+bloodGroup: randomBloodGroup,
+fatherName: randomFather + " " + name.split(" ")[1],
+motherName: randomMother + " " + name.split(" ")[1],
+hobbies: randomHobby1 + ", " + randomHobby2,
+attendance: 85 + Math.floor(Math.random() * 10), // Random attendance 85-94%
+cgpa: +(7.5 + Math.random() * 1.5).toFixed(1), // Random CGPA 7.5-9.0
+fees: {academic: Math.random() > 0.5 ? "Paid" : "Pending", bus: Math.random() > 0.5 ? "Paid" : "Pending"},
+academics: {
+sem1: +(7.0 + Math.random() * 2).toFixed(1),
+sem2: +(7.0 + Math.random() * 2).toFixed(1),
+sem3: +(7.0 + Math.random() * 2).toFixed(1),
+sem4: +(7.0 + Math.random() * 2).toFixed(1)
+}
+};
+
+// Save new user to localStorage
+saveAllStudents();
+
+document.getElementById("signup-error").innerText="Registration successful! Please login.";
+setTimeout(() => showLogin(), 2000);
+}
+
+/* UPDATE ATTENDANCE */
+
+function updateAttendance(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+let attendance = student.attendance;
+
+// Update overall attendance
+document.querySelector("#attendance .bar div").innerText = attendance + "%";
+document.querySelector("#attendance .bar div").style.width = attendance + "%";
+
+// Update attendance table (using sample monthly data based on overall)
+let baseAttendance = attendance;
+let monthlyData = [
+{month: "November", att: Math.max(85, baseAttendance - 5 + Math.floor(Math.random() * 10))},
+{month: "December", att: Math.max(80, baseAttendance - 8 + Math.floor(Math.random() * 15))},
+{month: "January", att: Math.max(82, baseAttendance - 3 + Math.floor(Math.random() * 8))},
+{month: "February", att: Math.max(80, baseAttendance - 10 + Math.floor(Math.random() * 20))}
+];
+
+let tableRows = document.querySelectorAll("#attendance table tr");
+for(let i = 1; i < tableRows.length; i++){
+tableRows[i].cells[1].innerText = monthlyData[i-1].att + "%";
+}
+}
+
+/* UPDATE ACADEMICS */
+
+function updateAcademics(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+
+// Update SGPA cards
+let academics = student.academics;
+document.getElementById("sem1-value").innerText = academics.sem1.toFixed(1);
+document.getElementById("sem2-value").innerText = academics.sem2.toFixed(1);
+document.getElementById("sem3-value").innerText = academics.sem3.toFixed(1);
+document.getElementById("sem4-value").innerText = academics.sem4.toFixed(1);
+
+document.getElementById("cgpa-value").innerText = student.cgpa.toFixed(1);
+}
+
+/* UPDATE FEES */
+
+function updateFees(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+let fees = student.fees;
+
+// Update fee status
+let feeRows = document.querySelectorAll("#fees table tr");
+feeRows[1].cells[1].innerText = fees.academic;
+feeRows[1].cells[1].style.color = fees.academic === "Paid" ? "green" : "red";
+feeRows[2].cells[1].innerText = fees.bus;
+feeRows[2].cells[1].style.color = fees.bus === "Paid" ? "green" : "red";
+}
+
+/* UPDATE PROFILE */
+
+function updateProfile(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+
+// Update personal information
+document.getElementById("profile-name").innerText = student.name;
+document.getElementById("profile-regid").innerText = currentStudent;
+document.getElementById("profile-dob").innerText = student.dob;
+document.getElementById("profile-bloodgroup").innerText = student.bloodGroup;
+document.getElementById("profile-address").innerText = student.address;
+document.getElementById("profile-hobbies").innerText = student.hobbies;
+
+// Update academic information
+document.getElementById("profile-branch").innerText = student.branch;
+document.getElementById("profile-year").innerText = student.year;
+document.getElementById("profile-attendance").innerText = student.attendance + "%";
+document.getElementById("profile-cgpa").innerText = student.cgpa.toFixed(1);
+
+// Update contact information
+document.getElementById("profile-email").innerText = student.email;
+document.getElementById("profile-phone").innerText = student.phone;
+document.getElementById("profile-emergency").innerText = student.emergencyContact;
+
+// Update family information
+document.getElementById("profile-father").innerText = student.fatherName;
+document.getElementById("profile-mother").innerText = student.motherName;
+
+// Profile photo
+let photoSrc = student.profilePhoto || "https://via.placeholder.com/120?text=Photo";
+document.getElementById("profile-photo-preview").src = photoSrc;
+}
+
+function uploadProfilePhoto(event){
+if(!currentStudent) return;
+const file = event.target.files[0];
+if(!file) return;
+const reader = new FileReader();
+reader.onload = function(e){
+let student = students[currentStudent];
+student.profilePhoto = e.target.result;
+document.getElementById("profile-photo-preview").src = e.target.result;
+saveAllStudents();
+};
+reader.readAsDataURL(file);
+}
+
+/* EDIT PROFILE FUNCTIONS */
+
+function enableEditMode(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+
+// Populate edit fields with current data
+document.getElementById("edit-name").value = student.name;
+document.getElementById("edit-regid").innerText = currentStudent;
+document.getElementById("edit-dob").value = student.dob.split('-').reverse().join('-'); // Convert DD-MM-YYYY to YYYY-MM-DD
+document.getElementById("edit-bloodgroup").value = student.bloodGroup;
+document.getElementById("edit-address").value = student.address;
+document.getElementById("edit-hobbies").value = student.hobbies;
+document.getElementById("edit-email").value = student.email;
+document.getElementById("edit-phone").value = student.phone;
+document.getElementById("edit-emergency").value = student.emergencyContact;
+document.getElementById("edit-father").value = student.fatherName;
+document.getElementById("edit-mother").value = student.motherName;
+
+// Switch to edit mode
+document.getElementById("profile-view").style.display = "none";
+document.getElementById("profile-edit").style.display = "grid";
+document.getElementById("edit-btn").style.display = "none";
+document.getElementById("edit-buttons").style.display = "block";
+}
+
+function saveProfile(){
+if(!currentStudent) return;
+
+let student = students[currentStudent];
+
+// Validate required fields
+let name = document.getElementById("edit-name").value.trim();
+let email = document.getElementById("edit-email").value.trim();
+let phone = document.getElementById("edit-phone").value.trim();
+
+if(!name || !email || !phone){
+alert("Name, Email, and Phone are required fields.");
+return;
+}
+
+// Update student data
+student.name = name;
+student.dob = document.getElementById("edit-dob").value.split('-').reverse().join('-'); // Convert back to DD-MM-YYYY
+student.bloodGroup = document.getElementById("edit-bloodgroup").value;
+student.address = document.getElementById("edit-address").value.trim();
+student.hobbies = document.getElementById("edit-hobbies").value.trim();
+student.email = email;
+student.phone = phone;
+student.emergencyContact = document.getElementById("edit-emergency").value.trim();
+student.fatherName = document.getElementById("edit-father").value.trim();
+student.motherName = document.getElementById("edit-mother").value.trim();
+
+// Save to localStorage
+saveAllStudents();
+
+// Switch back to view mode
+cancelEdit();
+
+// Update dashboard with new name
+document.getElementById("welcome").innerText = document.getElementById("welcome").innerText.replace(/, .+ 👋/, `, ${student.name} 👋`);
+
+alert("Profile updated successfully!");
+}
+
+function cancelEdit(){
+// Switch back to view mode
+document.getElementById("profile-view").style.display = "grid";
+document.getElementById("profile-edit").style.display = "none";
+document.getElementById("edit-btn").style.display = "inline-block";
+document.getElementById("edit-buttons").style.display = "none";
+
+// Refresh profile display
+updateProfile();
+}
+
+function payFees(){
+if(!currentStudent) return;
+let student = students[currentStudent];
+let fees = student.fees;
+if(fees.academic === "Pending") fees.academic = "Paid";
+if(fees.bus === "Pending") fees.bus = "Paid";
+updateFees();
+updateDashboard();
+saveAllStudents();
+alert("Payment successful. Fee statuses updated.");
+}
+
+/* SHOW PASSWORD */
+
+function showPwd(){
+
+let p=document.getElementById("password");
+
+p.type=p.type==="password"?"text":"password";
+
+}
+
+/* NAVIGATION */
+
+function show(section){
+
+let pages=["dashboard","attendance","academics","fees","profile"];
+
+pages.forEach(p=>{
+document.getElementById(p).style.display="none";
+});
+
+document.getElementById(section).style.display="block";
+
+// Update section data
+if(section === "attendance") updateAttendance();
+if(section === "academics") updateAcademics();
+if(section === "fees") updateFees();
+if(section === "profile") updateProfile();
+
+}
+
+/* LOGOUT */
+
+function logout(){
+localStorage.removeItem("student");
+location.reload();
+}
+
+</script>
+
+</body>
+</html>
+
